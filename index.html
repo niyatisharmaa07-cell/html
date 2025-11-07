@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: linear-gradient(90deg, red, aqua);
+      font-family: cursive;
+    }
+
+    /* ===== NAVBAR ===== */
+    .nuvbar {
+      height: 10vh;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 50px;
+    }
+
+    .nuvbar img {
+      width: 80px;
+      height: auto;
+    }
+
+    .navlink {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .navlink a {
+      text-decoration: none;
+      color: white;
+      font-size: 20px;
+      transition: 0.3s ease;
+    }
+
+    .navlink a:hover {
+      color: yellow;
+    }
+
+    .nav, .nur {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .nav {
+      background-color: yellow;
+    }
+
+    .nur {
+      background-color: white;
+    }
+
+    .nav a, .nur a {
+      color: black;
+      text-decoration: none;
+    }
+
+    .nav:hover, .nur:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .container {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .leftside {
+      flex: 1;
+      text-align: center;
+      color: yellow;
+    }
+
+    .headingtext h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .headingpara p {
+      color: black;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .rightside img {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about-section {
+      width: 90%;
+      max-width: 1100px;
+      margin: 3rem auto;
+      background-color: beige;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px black;
+      overflow: hidden;
+    }
+
+    .about-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .about-content,
+    .about-image-placeholder {
+      width: 100%;
+      padding: 2.5rem;
+    }
+
+    .about-content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: lawngreen;
+      margin-bottom: 1rem;
+    }
+
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background-color: orange;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: orangered;
+      transform: translateY(-2px);
+    }
+
+    .about-image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: blanchedalmond;
+    }
+
+    .about-image-placeholder img {
+      width: 60%;
+      border-radius: 12px;
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    .services-section {
+      width: 90%;
+      max-width: 1100px;
+      margin: 3rem auto;
+      background-color: beige;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px black;
+      overflow: hidden;
+    }
+
+    .services-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .services-content,
+    .services-image-placeholder {
+      width: 100%;
+      padding: 2.5rem;
+    }
+
+    .services-content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: darkgreen;
+      margin-bottom: 1rem;
+    }
+
+    .services-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .services-list {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 2rem;
+    }
+
+    .services-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .services-list li::before {
+      content: "🍊";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-size: 1.2rem;
+    }
+
+    .services-image-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: bisque;
+    }
+
+    .services-image-placeholder img {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .about-content,
+      .about-image-placeholder,
+      .services-content,
+      .services-image-placeholder {
+        width: 50%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navlink {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="nuvbar">
+    <a href="index.html">
+      <img src="bird-colorful-gradient-design-vector_343694-2506-removebg-preview.png" alt="Logo">
+    </a>
+
+    <ul class="navlink">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#About">About</a></li>
+      <li><a href="#Service">Services</a></li>
+      <li><button class="nav"><a href="signin.html">Sign In</a></button></li>
+      <li><button class="nur"><a href="login.html">Login</a></button></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <div class="container">
+    <div class="leftside">
+      <div class="headingtext">
+        <h1>Hello World</h1>
+      </div>
+      <div class="headingpara">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim dolorum accusantium doloremque culpa inventore iusto necessitatibus expedita ab porro repellat.</p>
+      </div>
+    </div>
+    <div class="rightside">
+      <img src="man-taking-break-from-work_23-2148508516-removebg-preview.png" alt="Hero Image">
+    </div>
+  </div>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section class="about-section" id="About">
+    <div class="about-wrapper">
+      <div class="about-content">
+        <h2>About Me</h2>
+        <p>Hello! I'm a passionate web developer with a love for creating clean, responsive, and user-friendly websites. My journey started with a simple “Hello World” and grew into a passion for building modern, interactive web experiences.</p>
+        <p>When I'm not coding, I enjoy exploring new ideas and learning new technologies.</p>
+        <a href="#" class="cta-button">Get In Touch</a>
+      </div>
+      <div class="about-image-placeholder">
+        <img src="nobita-nobi-cartoon-shizuka-minamoto-character-doraemon-character.png" alt="About Image">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section class="services-section" id="Service">
+    <div class="services-wrapper">
+      <div class="services-content">
+        <h2>Our Services</h2>
+        <p>We provide a full range of web solutions to help your business grow online. From ideas to complete websites, we’re here to help you succeed.</p>
+        <ul class="services-list">
+          <li>Custom Web Design</li>
+          <li>Responsive Web Development</li>
+          <li>E-Commerce Solutions</li>
+          <li>Search Engine Optimization (SEO)</li>
+        </ul>
+        <a href="#" class="cta-button">Get a Free Quote</a>
+      </div>
+      <div class="services-image-placeholder">
+        <img src="web-design-text-work-desk-surrounded-with-web-development-team-devices-projects.jpg" alt="Services Image">
+      </div>
+    </div>
+  </section>
+</body>
+</html>
